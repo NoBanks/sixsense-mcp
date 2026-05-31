@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sixsense-mcp"
+version = "0.1.0"
+description = "MCP server for 6sense Revenue Intelligence REST API. 8 read-only tools for AI agents to identify anonymous visitors, enrich accounts + emails, score intent, monitor buying stages, check segment membership, list segments + intent topics."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Ryan Hammer (NoBanks)", email = "nobanksnearby@gmail.com" }]
+requires-python = ">=3.11"
+keywords = ["mcp", "model-context-protocol", "6sense", "abm", "revenue-intelligence", "ai-agents"]
+classifiers = ["Development Status :: 4 - Beta", "Intended Audience :: Developers", "License :: OSI Approved :: MIT License", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3.11", "Programming Language :: Python :: 3.12"]
+dependencies = ["mcp>=1.0.0", "httpx>=0.27.0", "pydantic>=2.0.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0", "pytest-asyncio>=0.21.0", "respx>=0.20.0"]
+
+[project.scripts]
+sixsense-mcp = "sixsense_mcp.server:main_sync"
+
+[project.urls]
+Homepage = "https://6sense.com/"
+Documentation = "https://api.6sense.com/docs/"
+Repository = "https://github.com/NoBanks/sixsense-mcp"
+
+[tool.hatch.build.targets.wheel]
+packages = ["sixsense_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
